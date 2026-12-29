@@ -20,7 +20,6 @@
     ],
     "modules-right": [
         "tray",
-        "custom/separator",
         "custom/notification-history",
         "custom/separator",
         "wireplumber",
