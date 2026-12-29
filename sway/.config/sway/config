@@ -98,7 +98,7 @@ exec swayidle -w \
     # Start your launcher
     #bindsym $mod+d exec $menu
     bindsym $mod+d exec --no-startup-id ~/.config/rofi/launchers/type-3/launcher.sh
-    bindsym $mod+x exec --no-startup-id powermenu_t2
+    bindsym $mod+x exec --no-startup-id wlogout --layout /home/archraf/.config/wlogout/layout --protocol layer-shell --column-spacing 3 --row-spacing 3
 
 
     # Drag floating windows by holding down $mod and left mouse button.

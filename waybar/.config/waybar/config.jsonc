@@ -182,7 +182,7 @@
     "custom/power": {
         "format": "⏻",
         "tooltip": false,
-        "on-click": "wlogout --protocol layer-shell --column-spacing 3 --row-spacing 3"
+        "on-click": "wlogout --layout /home/archraf/.config/wlogout/layout --protocol layer-shell --column-spacing 3 --row-spacing 3"
     },
     "tray": {
         "spacing": 10
