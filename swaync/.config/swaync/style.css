@@ -1,0 +1,124 @@
+:root {
+  --cc-bg: rgba(22, 22, 22, 0.82);
+  --noti-border-color: rgba(197, 160, 89, 0.28);
+  --noti-bg: 30, 30, 30;
+  --noti-bg-alpha: 0.98;
+  --noti-bg-darker: rgb(22, 22, 22);
+  --noti-bg-hover: rgb(52, 52, 52);
+  --noti-bg-focus: rgba(197, 160, 89, 0.16);
+  --noti-close-bg: rgba(197, 160, 89, 0.16);
+  --noti-close-bg-hover: rgba(197, 160, 89, 0.32);
+  --text-color: rgb(244, 239, 230);
+  --text-color-disabled: rgb(170, 164, 154);
+  --bg-selected: rgb(197, 160, 89);
+  --border: 1px solid var(--noti-border-color);
+  --border-radius: 0px;
+  --notification-shadow: 0 3px 12px rgba(0, 0, 0, 0.34);
+  --font-size-body: 13px;
+  --font-size-summary: 14px;
+}
+
+* {
+  font-family: sans-serif;
+}
+
+.control-center {
+  background: var(--cc-bg);
+  border: 1px solid rgba(197, 160, 89, 0.42);
+  border-radius: 0;
+  padding: 18px;
+}
+
+.control-center .control-center-list {
+  background: transparent;
+}
+
+.notification-row .notification-background {
+  padding: 8px 4px;
+}
+
+.notification-row .notification-background .notification {
+  background: rgba(var(--noti-bg), var(--noti-bg-alpha));
+  border: var(--border);
+  border-radius: 0;
+  box-shadow: var(--notification-shadow);
+}
+
+.notification-row .notification-background .notification .notification-default-action {
+  border-radius: 0;
+  padding: 10px 8px;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content {
+  padding: 4px;
+}
+
+.notification-row .notification .summary {
+  color: #f4efe6;
+}
+
+.notification-row .notification .body {
+  color: #aaa49a;
+}
+
+.notification-row .notification .time {
+  color: #c5a059;
+}
+
+.notification-group .notification-group-headers {
+  margin: 0 12px;
+  padding: 4px 8px;
+}
+
+.notification-group .notification-group-headers .notification-group-header {
+  color: #c5a059;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.notification-group .notification-group-headers .notification-group-icon {
+  color: #aaa49a;
+  -gtk-icon-size: 16px;
+}
+
+.widget-title > label {
+  color: #c5a059;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.widget-title > button {
+  background: #242424;
+  border: var(--border);
+  border-radius: 0;
+  color: var(--text-color);
+}
+
+.widget-title > button:hover {
+  background: #c5a059;
+  color: #161616;
+}
+
+.widget-dnd switch {
+  background: #343434;
+  border: 1px solid rgba(197, 160, 89, 0.35);
+  border-radius: 0;
+}
+
+.widget-dnd switch:checked {
+  background: #c5a059;
+}
+
+.widget-dnd switch slider {
+  background: #f4efe6;
+  border-radius: 0;
+}
+
+.close-button {
+  border-radius: 0;
+}
+
+.widget {
+  margin: 8px;
+  padding: 12px;
+}

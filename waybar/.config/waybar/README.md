@@ -12,7 +12,7 @@ The panel is arranged as follows:
 | --- | --- |
 | Left | Active Sway workspaces, Vigolzone weather, daily notes |
 | Center | Clock and calendar tooltip |
-| Right | Tray, audio, network, Bluetooth, CPU, backlight, temperature, power profile, battery, keyboard layout, screenshot, power menu |
+| Right | Tray, notification history, audio, network, Bluetooth, CPU, backlight, temperature, power profile, battery, keyboard layout, screenshot, power menu |
 
 ## 2. Operator controls
 
@@ -49,6 +49,12 @@ The panel is arranged as follows:
 - The center display shows local time.
 - Hover over the clock for the styled month calendar.
 - The alternate clock format shows the full date.
+
+### Notification history
+
+- The bell shows SwayNC's notification count.
+- Click it to toggle the notification center, which displays notification cards.
+- Right-click it to toggle Do Not Disturb.
 
 ### Bluetooth and power
 
@@ -100,7 +106,8 @@ The panel is arranged as follows:
 - Creates `~/Pictures/Screenshots/` if needed.
 - Names captures with date, time, and sub-second precision to avoid overwriting.
 - Requires `grim` (Arch package: `grim`). If it is unavailable or capture fails,
-  a desktop notification reports the error.
+  a desktop notification reports the error. Notifications use matching camera,
+  warning, or error icons.
 
 ## 4. Configuration and service intervals
 

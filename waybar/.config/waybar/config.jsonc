@@ -17,6 +17,7 @@
     ],
     "modules-right": [
         "tray",
+        "custom/notification-history",
         "wireplumber",
         "network",
         "bluetooth",
@@ -53,6 +54,26 @@
         "interval": 5,
         "tooltip": true,
         "on-click": "/home/archraf/.config/waybar/scripts/open-daily-note.sh"
+    },
+    "custom/notification-history": {
+        "exec": "swaync-client -swb",
+        "return-type": "json",
+        "exec-if": "which swaync-client",
+        "format": "{icon} {0}",
+        "format-icons": {
+            "notification": "",
+            "none": "",
+            "dnd-notification": "",
+            "dnd-none": "",
+            "inhibited-notification": "",
+            "inhibited-none": "",
+            "dnd-inhibited-notification": "",
+            "dnd-inhibited-none": ""
+        },
+        "tooltip": false,
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": true
     },
     "custom/screenshot": {
         "format": "",

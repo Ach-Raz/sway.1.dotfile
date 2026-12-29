@@ -29,6 +29,7 @@ default_orientation horizontal
 # Automatically alternate horizontal and vertical splits based on window dimensions
 #exec_always autotiling
 exec autotiling
+exec systemctl --user start swaync.service
 # Logo key. Use Mod1 for Alt.
 set $mod Mod4
 # Home row direction keys, like vim
