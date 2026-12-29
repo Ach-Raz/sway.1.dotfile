@@ -31,4 +31,5 @@ systemd
 ttf-jetbrains-mono
 waybar
 wireplumber
+xdg-terminal-exec
 zed

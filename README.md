@@ -4,6 +4,9 @@ These lists contain the Arch packages used by the tracked Sway, Waybar, and
 SwayNC configs. They are a config dependency list, not a full machine package
 snapshot.
 
+The `environment.d` and `xdg-terminal-exec` configs select Foot as the default
+terminal where applications honor `TERMINAL` or the XDG terminal chooser.
+
 - `packages.txt`: official Arch repository packages.
 - `aur-packages.txt`: AUR packages.
 

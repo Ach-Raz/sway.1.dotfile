@@ -30,6 +30,7 @@ default_orientation horizontal
 #exec_always autotiling
 exec autotiling
 exec systemctl --user start swaync.service
+exec systemctl --user set-environment TERMINAL=foot
 # Logo key. Use Mod1 for Alt.
 set $mod Mod4
 # Home row direction keys, like vim
