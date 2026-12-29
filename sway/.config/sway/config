@@ -246,6 +246,7 @@ bindsym $mod+r mode "resize"
 
     # Special key to take a screenshot with grim
     bindsym Print exec /home/archraf/.config/waybar/scripts/save-screenshot.sh
+    bindsym Insert exec /home/archraf/.config/waybar/scripts/save-screenshot.sh
 
 #
 # Status Bar:
