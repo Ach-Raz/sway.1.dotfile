@@ -50,6 +50,13 @@ The panel is arranged as follows:
 - Hover over the clock for the styled month calendar.
 - The alternate clock format shows the full date.
 
+### Wi-Fi
+
+- Click the network indicator to open `nmtui` in Foot.
+- Choose **Activate a connection** to select a wireless network.
+- Hover over the indicator to see the network name, IP, access point MAC,
+  interface, gateway, signal strength, and frequency.
+
 ### Notification history
 
 - The bell shows SwayNC's notification count.
