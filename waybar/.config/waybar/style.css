@@ -1,0 +1,165 @@
+* {
+    font-family: "JetBrains Mono", "Font Awesome 6 Free", "Font Awesome 6 Brands", sans-serif;
+    font-size: 12px;
+    font-weight: bolder;
+}
+
+window#waybar {
+    background-color:transparent;
+    border-radius: 10px;
+    color: darkorange;
+}
+
+@keyframes tooltip-fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+tooltip {
+    background-color: #161616;
+    border: 1px solid #c5a059;
+    border-radius: 8px;
+    padding: 8px;
+    animation-name: tooltip-fade-in;
+    animation-duration: 180ms;
+    animation-timing-function: ease-out;
+}
+
+tooltip label {
+    color: #f4efe6;
+}
+
+#workspaces button {
+    padding: 0 10px;
+    color: darkgoldenrod;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+#workspaces button:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: darkgoldenrod;
+    box-shadow: none;
+}
+
+#workspaces button.focused {
+    color: darkgoldenrod;
+}
+
+#workspaces button.urgent {
+    color: darkgoldenrod;
+}
+
+#clock,
+#image.gemini {
+  padding: 0 5px;
+}
+
+#image.gemini:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+}
+
+#battery,
+#cpu,
+#backlight,
+#temperature,
+#temperature.critical,
+#network,
+#wireplumber,
+#bluetooth,
+#power-profiles-daemon,
+#custom-power,
+#custom-weather,
+#custom-notes,
+#custom-screenshot,
+#language,
+#tray {
+    padding: 5px 8px;
+    margin: 1px 1px;
+    border-radius: 10px;
+    background-color: transparent;
+    color: darkgoldenrod;
+}
+
+#clock {
+    color: darkgoldenrod;
+}
+
+#wireplumber {
+    color: darkgoldenrod;
+}
+
+#network {
+    color: darkgoldenrod;
+}
+
+#bluetooth {
+    color: darkgoldenrod;
+}
+
+#cpu {
+    color: darkgoldenrod;
+}
+
+#backlight {
+    color: darkgoldenrod;
+}
+
+#temperature {
+    padding: 0 10px;
+    color: darkgoldenrod;
+}
+
+/* Style applied when reaching critical-threshold */
+#temperature.critical {
+    background-color: #e74c3c;
+    color: darkgoldenrod;
+}
+
+
+#power-profiles-daemon {
+    color: darkgoldenrod;
+}
+
+#battery {
+    color: darkgoldenrod;
+}
+
+#battery.charging, #battery.plugged {
+    color: darkgoldenrod;
+}
+
+#battery.critical:not(.charging) {
+    color: darkred;
+    background-color: rgba(255, 255, 255, 0.1);
+    animation-name: blink;
+    animation-duration: 3s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+#language {
+    color: darkgoldenrod;
+}
+
+#custom-power {
+    color: darkgoldenrod;
+    font-size: 13px;
+    padding-right: 15px;
+}
+
+@keyframes blink {
+    to {
+        background-color: darkgoldenrod;
+        color: #1e1e2e;
+    }
+}

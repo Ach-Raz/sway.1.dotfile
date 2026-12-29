@@ -1,0 +1,150 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 32,
+    "spacing": 3,
+    "margin-top": 3,
+    "margin-left": 10,
+    "margin-right": 10,
+    "modules-left": [
+        "image#gemini",
+        "sway/workspaces",
+        "custom/weather",
+        "custom/notes"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "tray",
+        "wireplumber",
+        "network",
+        "bluetooth",
+        "cpu",
+        "backlight",
+        "temperature",
+        "power-profiles-daemon",
+        "battery",
+        "sway/language",
+        "custom/screenshot",
+        "custom/power"
+    ],
+    "image#gemini": {
+      "path": "/home/archraf/.local/share/icons/gemini.svg",
+      "size": 17,
+      "tooltip": false,
+      "on-click": "swaymsg exec 'chromium --app=https://gemini.google.com --ozone-platform=wayland'"
+    },
+
+    "sway/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": false,
+        "format": "{index}"
+    },
+    "custom/weather": {
+        "exec": "/home/archraf/.config/waybar/scripts/weather.py",
+        "return-type": "json",
+        "interval": 900,
+        "tooltip": true
+    },
+    "custom/notes": {
+        "exec": "/home/archraf/.config/waybar/scripts/notes-status.py",
+        "return-type": "json",
+        "interval": 5,
+        "tooltip": true,
+        "on-click": "/home/archraf/.config/waybar/scripts/open-daily-note.sh"
+    },
+    "custom/screenshot": {
+        "format": "",
+        "tooltip": "Salva uno screenshot in ~/Pictures/Screenshots",
+        "on-click": "/home/archraf/.config/waybar/scripts/save-screenshot.sh"
+    },
+    "clock": {
+        "format": "{:%H:%M}",
+        "format-alt": "{:%A, %B %d, %Y}",
+        "tooltip-format": "<tt><big>{calendar}</big></tt>",
+        "calendar": {
+            "mode": "month",
+            "format": {
+                "months": "<span foreground='#c5a059'><b>{}</b></span>",
+                "weekdays": "<span foreground='#aaa49a'><b>{}</b></span>",
+                "today": "<span foreground='#161616' background='#c5a059'><b>{}</b></span>"
+            }
+        }
+    },
+    "wireplumber": {
+        "format": "{icon}  {volume}%",
+        "format-muted": "x Muted",
+        "format-icons": ["", "", ""],
+        "on-click": "pavucontrol"
+    },
+    "network": {
+        "format-wifi": "  {essid}",
+        "format-ethernet": "  {ipaddr}",
+        "format-disconnected": "⚠  Offline",
+        "tooltip-format": "{ifname} via {gwaddr}",
+        "on-click": "nm-connection-editor"
+    },
+    "bluetooth": {
+        "format": " {status}",
+        "format-connected": " {device_alias}",
+        "format-connected-battery": " {device_alias} {device_battery_percentage}%",
+        "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
+        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
+        "on-click": "blueman-manager"
+    },
+    "cpu": {
+        "interval": 1,
+        "format": "  {usage}%",
+        "tooltip": false
+    },
+    "backlight": {
+        "interval": 1,
+        "format": "{icon} {percent}%",
+        "format-icons": ["󰃞", "󰃟", "󰃝", "󰃠"]
+    },
+    "temperature": {
+        "interval": 1,
+        "thermal-zone": 2,
+        "hwmon-path": "/sys/class/hwmon/hwmon6/temp1_input",
+        "critical-threshold": 80,
+        "format-critical": "{temperatureC}°C ⚠️",
+        "format": "{temperatureC}°C "
+    },
+    "power-profiles-daemon": {
+        "format": "{icon}",
+        "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+        "tooltip": true,
+        "format-icons": {
+            "default": "",
+            "performance": "",
+            "balanced": "",
+            "power-saver": ""
+        }
+    },
+    "battery": {
+        "interval": 1,
+        "states": {
+            "warning": 30,
+            "critical": 10
+        },
+        "format": "{icon}  {capacity}%",
+        "format-discharging": "{icon}  {capacity}%  {power:.2f} W",
+        "format-charging": "  {capacity}%  {power:.2f} W",
+        "format-full": "  {capacity}%  {power:.2f} W",
+        "format-plugged": "  {capacity}%",
+        "format-icons": ["", "", "", "", ""]
+    },
+    "sway/language": {
+        "format": "{short}",
+        "tooltip-format": "{long}"
+    },
+    "custom/power": {
+        "format": "⏻",
+        "tooltip": false,
+        "on-click": "wlogout --protocol layer-shell --column-spacing 3 --row-spacing 3"
+    },
+    "tray": {
+        "spacing": 10
+    }
+}
