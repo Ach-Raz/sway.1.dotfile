@@ -7,10 +7,11 @@ snapshot.
 - `packages.txt`: official Arch repository packages.
 - `aur-packages.txt`: AUR packages.
 
-Install them with:
+Install official repository packages with pacman and AUR packages with yay:
 
 ```sh
-yay -S --needed $(cat packages.txt aur-packages.txt)
+sudo pacman -S --needed $(cat packages.txt)
+yay -S --needed $(cat aur-packages.txt)
 ```
 
 `otf-font-awesome` is listed because Waybar uses its glyphs; it is not currently
