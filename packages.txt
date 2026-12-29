@@ -9,6 +9,7 @@ coreutils
 foot
 grep
 grim
+hyprlock
 libnotify
 libpulse
 networkmanager
@@ -25,7 +26,6 @@ rofi
 sway
 swaybg
 swayidle
-swaylock
 swaync
 systemd
 ttf-jetbrains-mono

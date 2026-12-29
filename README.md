@@ -6,6 +6,8 @@ snapshot.
 
 The `environment.d` and `xdg-terminal-exec` configs select Foot as the default
 terminal where applications honor `TERMINAL` or the XDG terminal chooser.
+Sway uses Hyprlock for the idle and before-sleep lock screen; its config lives
+under `hypr/.config/hypr/`.
 
 - `packages.txt`: official Arch repository packages.
 - `aur-packages.txt`: AUR packages.
