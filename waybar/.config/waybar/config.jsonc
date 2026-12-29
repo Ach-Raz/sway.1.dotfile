@@ -8,8 +8,11 @@
     "margin-right": 10,
     "modules-left": [
         "image#gemini",
+        "custom/separator",
         "sway/workspaces",
+        "custom/separator",
         "custom/weather",
+        "custom/separator",
         "custom/notes"
     ],
     "modules-center": [
@@ -17,17 +20,29 @@
     ],
     "modules-right": [
         "tray",
+        "custom/separator",
         "custom/notification-history",
+        "custom/separator",
         "wireplumber",
+        "custom/separator",
         "network",
+        "custom/separator",
         "bluetooth",
+        "custom/separator",
         "cpu",
+        "custom/separator",
         "backlight",
+        "custom/separator",
         "temperature",
+        "custom/separator",
         "power-profiles-daemon",
+        "custom/separator",
         "battery",
+        "custom/separator",
         "sway/language",
+        "custom/separator",
         "custom/screenshot",
+        "custom/separator",
         "custom/power"
     ],
     "image#gemini": {
@@ -54,6 +69,10 @@
         "interval": 5,
         "tooltip": true,
         "on-click": "/home/archraf/.config/waybar/scripts/open-daily-note.sh"
+    },
+    "custom/separator": {
+        "format": "╱",
+        "tooltip": false
     },
     "custom/notification-history": {
         "exec": "swaync-client -swb",
