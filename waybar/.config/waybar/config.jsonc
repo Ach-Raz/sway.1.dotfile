@@ -100,10 +100,11 @@
         "on-click": "pavucontrol"
     },
     "network": {
-        "format-wifi": "  {essid}",
+        "format-wifi": "",
         "format-ethernet": "  {ipaddr}",
         "format-disconnected": "⚠  Offline",
         "tooltip-format": "{ifname} via {gwaddr}",
+        "tooltip-format-wifi": "Network: {essid}\nIP: {ipaddr}/{cidr}\nAccess point MAC: {bssid}\nInterface: {ifname}\nGateway: {gwaddr}\nSignal: {signalStrength}% · {frequency} GHz",
         "on-click": "nm-connection-editor"
     },
     "bluetooth": {
