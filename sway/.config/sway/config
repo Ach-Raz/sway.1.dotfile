@@ -194,6 +194,8 @@ exec swayidle -w \
 #
     # Sway has a "scratchpad", which is a bag of holding for windows.
     # You can send windows there and get them back later.
+    for_window [app_id="study-quick-notes"] floating enable, move position center, move scratchpad
+    bindsym $mod+n exec --no-startup-id /home/archraf/.config/sway/scripts/toggle-quick-notes.py
 
     # Move the currently focused window to the scratchpad
     bindsym $mod+Shift+minus move scratchpad

@@ -11,6 +11,8 @@ under `hypr/.config/hypr/`. The wlogout lock action calls Hyprlock directly.
 Chromium's `chromium/.config/chromium-flags.conf` enables Intel VA-API video
 decoding and disables usage-metrics uploads and crash reporting. Verify video
 decoding at `chrome://gpu` after restarting Chromium.
+Sway's `Mod+n` shortcut toggles a floating Quick Notes scratchpad saved at
+`~/.local/share/quick-notes.md`.
 
 - `packages.txt`: official Arch repository packages.
 - `aur-packages.txt`: AUR packages.
