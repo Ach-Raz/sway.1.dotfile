@@ -9,7 +9,8 @@ terminal where applications honor `TERMINAL` or the XDG terminal chooser.
 Sway uses Hyprlock for the idle and before-sleep lock screen; its config lives
 under `hypr/.config/hypr/`. The wlogout lock action calls Hyprlock directly.
 Chromium's `chromium/.config/chromium-flags.conf` enables Intel VA-API video
-decoding; verify it at `chrome://gpu` after restarting Chromium.
+decoding and disables usage-metrics uploads and crash reporting. Verify video
+decoding at `chrome://gpu` after restarting Chromium.
 
 - `packages.txt`: official Arch repository packages.
 - `aur-packages.txt`: AUR packages.
