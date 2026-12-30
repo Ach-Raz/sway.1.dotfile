@@ -33,6 +33,7 @@ The panel is arranged as follows:
 ### Duolingo
 
 - Click the Duolingo icon to open Duolingo in Chromium app mode using the existing profile.
+- The launcher enables Chromium touch events. This switch is process-wide rather than app-only when Chromium starts a fresh process; restart Chromium for it to take effect if a browser process is already running.
 - Chromium extensions installed in that profile are available to the app window.
 
 ### Weather

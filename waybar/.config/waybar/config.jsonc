@@ -56,7 +56,7 @@
       "path": "/home/archraf/.local/share/icons/duolingo.png",
       "size": 17,
       "tooltip": false,
-      "on-click": "chromium --app=https://www.duolingo.com --ozone-platform=wayland"
+      "on-click": "chromium --app=https://www.duolingo.com --ozone-platform=wayland --touch-events=enabled"
     },
 
     "sway/workspaces": {
