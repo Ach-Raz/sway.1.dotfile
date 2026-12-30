@@ -47,8 +47,8 @@ set $term foot
 
 ### Output configuration
 #
-# Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
-output * bg /home/archraf/Downloads/wallhaven-jel1jq.jpg fill
+# The wallpaper picker updates this symlink; it is shared with Hyprlock.
+output * bg /home/archraf/.config/sway/current-wallpaper fill
 #
 # Example configuration:
 #
@@ -98,6 +98,7 @@ exec swayidle -w \
     # Start your launcher
     #bindsym $mod+d exec $menu
     bindsym $mod+d exec --no-startup-id ~/.config/rofi/launchers/type-3/launcher.sh
+    bindsym $mod+Shift+w exec --no-startup-id /home/archraf/.config/sway/scripts/change-wallpaper.py
     bindsym $mod+x exec --no-startup-id wlogout --layout /home/archraf/.config/wlogout/layout --protocol layer-shell --column-spacing 3 --row-spacing 3
 
 
