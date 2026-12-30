@@ -16,6 +16,8 @@ Sway's `Mod+n` shortcut toggles a floating Quick Notes scratchpad saved at
 Sway's `Mod+Shift+w` opens a compact 4x4, gold-accented Rofi grid with
 thumbnails for supported image files in `~/Downloads`; previews are cached
 for later opens, and the chosen wallpaper is also used by Hyprlock.
+`thumbnailers/.local/share/thumbnailers/glycin-jpeg.thumbnailer` routes JPEG
+previews through Glycin instead of the broken Aseprite thumbnailer.
 
 - `packages.txt`: official Arch repository packages.
 - `aur-packages.txt`: AUR packages.
