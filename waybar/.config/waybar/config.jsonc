@@ -9,7 +9,7 @@
     "modules-left": [
         "image#gemini",
         "custom/separator",
-        "custom/duolingo",
+        "image#duolingo",
         "custom/separator",
         "sway/workspaces",
         "custom/separator",
@@ -52,10 +52,11 @@
       "tooltip": false,
       "on-click": "chromium --app=https://gemini.google.com --ozone-platform=wayland"
     },
-    "custom/duolingo": {
-        "format": "Duo",
-        "tooltip": false,
-        "on-click": "chromium --app=https://www.duolingo.com --ozone-platform=wayland"
+    "image#duolingo": {
+      "path": "/home/archraf/.local/share/icons/duolingo.png",
+      "size": 17,
+      "tooltip": false,
+      "on-click": "chromium --app=https://www.duolingo.com --ozone-platform=wayland"
     },
 
     "sway/workspaces": {

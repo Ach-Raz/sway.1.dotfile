@@ -58,11 +58,13 @@ tooltip label {
 }
 
 #clock,
-#image.gemini {
+#image.gemini,
+#image.duolingo {
   padding: 0 10px;
 }
 
-#image.gemini:hover {
+#image.gemini:hover,
+#image.duolingo:hover {
   background-color: rgba(255, 255, 255, 0.1);
   border-radius: 10px;
 }
@@ -79,7 +81,6 @@ tooltip label {
 #custom-power,
 #custom-notification-history,
 #custom-separator,
-#custom-duolingo,
 #custom-weather,
 #custom-notes,
 #custom-screenshot,

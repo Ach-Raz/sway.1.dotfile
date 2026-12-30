@@ -32,7 +32,7 @@ The panel is arranged as follows:
 
 ### Duolingo
 
-- Click **Duo** to open Duolingo in Chromium app mode using the existing profile.
+- Click the Duolingo icon to open Duolingo in Chromium app mode using the existing profile.
 - Chromium extensions installed in that profile are available to the app window.
 
 ### Weather
