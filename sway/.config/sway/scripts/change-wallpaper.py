@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+from concurrent.futures import ThreadPoolExecutor
+import hashlib
 import json
 import os
 import subprocess
@@ -9,6 +11,10 @@ from pathlib import Path
 
 WALLPAPER_DIR = Path.home() / "Downloads"
 CURRENT_WALLPAPER = Path.home() / ".config/sway/current-wallpaper"
+THUMBNAIL_CACHE = Path(
+    os.environ.get("XDG_CACHE_HOME", str(Path.home() / ".cache"))
+) / "sway-wallpaper-picker"
+THUMBNAIL_SIZE = 88
 IMAGE_SUFFIXES = {
     ".avif",
     ".bmp",
@@ -73,6 +79,40 @@ element selected.normal {
 """
 
 
+def generate_thumbnail(image):
+    stat = image.stat()
+    fingerprint = f"{image.resolve()}:{stat.st_mtime_ns}:{stat.st_size}:{THUMBNAIL_SIZE}"
+    thumbnail_name = f"{hashlib.sha256(fingerprint.encode()).hexdigest()}.png"
+    thumbnail = THUMBNAIL_CACHE / thumbnail_name
+    if thumbnail.is_file() and thumbnail.stat().st_size:
+        return thumbnail
+
+    temporary = thumbnail.with_name(f".{thumbnail.stem}-{uuid.uuid4().hex}.png")
+    try:
+        subprocess.run(
+            [
+                "glycin-thumbnailer",
+                "--input",
+                image.resolve().as_uri(),
+                "--output",
+                str(temporary),
+                "--size",
+                str(THUMBNAIL_SIZE),
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        os.replace(temporary, thumbnail)
+    except subprocess.CalledProcessError as error:
+        details = error.stderr.strip() or error.stdout.strip()
+        print(f"Could not preview {image.name}: {details}", file=sys.stderr)
+        return None
+    finally:
+        temporary.unlink(missing_ok=True)
+    return thumbnail
+
+
 def choose_wallpaper():
     images = sorted(
         path
@@ -84,12 +124,17 @@ def choose_wallpaper():
         raise SystemExit(1)
 
     current = CURRENT_WALLPAPER.resolve()
+    THUMBNAIL_CACHE.mkdir(parents=True, exist_ok=True)
+    with ThreadPoolExecutor(max_workers=4) as workers:
+        thumbnails = list(workers.map(generate_thumbnail, images))
+
     labels = {}
     entries = []
-    for image in images:
+    for image, thumbnail in zip(images, thumbnails):
         label = f"{image.name}{' [current]' if image.resolve() == current else ''}"
         labels[label] = image
-        entries.append(f"{label}\0icon\x1fthumbnail://{image}\n")
+        icon = str(thumbnail) if thumbnail else "image-x-generic"
+        entries.append(f"{label}\0icon\x1f{icon}\n")
 
     result = subprocess.run(
         [
