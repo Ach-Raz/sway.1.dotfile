@@ -9,27 +9,53 @@ from pathlib import Path
 
 WALLPAPER_DIR = Path.home() / "Downloads"
 CURRENT_WALLPAPER = Path.home() / ".config/sway/current-wallpaper"
-IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp"}
+IMAGE_SUFFIXES = {
+    ".avif",
+    ".bmp",
+    ".gif",
+    ".heic",
+    ".jpeg",
+    ".jpg",
+    ".png",
+    ".svg",
+    ".tif",
+    ".tiff",
+    ".webp",
+}
 
 
 def choose_wallpaper():
     images = sorted(
         path
-        for path in WALLPAPER_DIR.glob("wallhaven-*")
+        for path in WALLPAPER_DIR.iterdir()
         if path.is_file() and path.suffix.lower() in IMAGE_SUFFIXES
     )
     if not images:
-        print(f"No wallhaven images found in {WALLPAPER_DIR}.", file=sys.stderr)
+        print(f"No supported images found in {WALLPAPER_DIR}.", file=sys.stderr)
         raise SystemExit(1)
 
     current = CURRENT_WALLPAPER.resolve()
-    labels = {
-        f"{image.name}{' [current]' if image.resolve() == current else ''}": image
-        for image in images
-    }
+    labels = {}
+    entries = []
+    for image in images:
+        label = f"{image.name}{' [current]' if image.resolve() == current else ''}"
+        labels[label] = image
+        entries.append(f"{label}\0icon\x1fthumbnail://{image}\n")
+
     result = subprocess.run(
-        ["rofi", "-dmenu", "-i", "-p", "Wallpaper"],
-        input="\n".join(labels) + "\n",
+        [
+            "rofi",
+            "-dmenu",
+            "-i",
+            "-show-icons",
+            "-p",
+            "Wallpaper",
+            "-format",
+            "{s}",
+            "-theme-str",
+            "element-icon { size: 6em; }",
+        ],
+        input="".join(entries),
         capture_output=True,
         text=True,
     )
