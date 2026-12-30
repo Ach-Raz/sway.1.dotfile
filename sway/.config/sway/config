@@ -21,7 +21,7 @@ font pango:JetBrains Mono Bold 10
 # Window Gaps
 gaps inner 8
 gaps outer 4
-smart_gaps on
+smart_gaps off
 
 
 # How new workspaces split by default (horizontal, vertical, or auto)
