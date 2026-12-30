@@ -9,6 +9,8 @@
     "modules-left": [
         "image#gemini",
         "custom/separator",
+        "custom/duolingo",
+        "custom/separator",
         "sway/workspaces",
         "custom/separator",
         "custom/weather",
@@ -49,6 +51,11 @@
       "size": 17,
       "tooltip": false,
       "on-click": "chromium --app=https://gemini.google.com --ozone-platform=wayland"
+    },
+    "custom/duolingo": {
+        "format": "Duo",
+        "tooltip": false,
+        "on-click": "chromium --app=https://www.duolingo.com --ozone-platform=wayland"
     },
 
     "sway/workspaces": {

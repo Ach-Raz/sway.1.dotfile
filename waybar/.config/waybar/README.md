@@ -30,6 +30,11 @@ The panel is arranged as follows:
   `gemini.google.com` in Chromium's site settings. Chromium sends desktop
   notifications to SwayNC through the standard notification service.
 
+### Duolingo
+
+- Click **Duo** to open Duolingo in Chromium app mode using the existing profile.
+- Chromium extensions installed in that profile are available to the app window.
+
 ### Weather
 
 - The left-side weather indicator shows current conditions and temperature.
