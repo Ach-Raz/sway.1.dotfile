@@ -48,7 +48,7 @@
       "path": "/home/archraf/.local/share/icons/gemini.svg",
       "size": 17,
       "tooltip": false,
-      "on-click": "swaymsg exec 'chromium --app=https://gemini.google.com --ozone-platform=wayland'"
+      "on-click": "chromium --app=https://gemini.google.com --ozone-platform=wayland"
     },
 
     "sway/workspaces": {

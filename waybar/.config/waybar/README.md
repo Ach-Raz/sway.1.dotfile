@@ -22,6 +22,14 @@ The panel is arranged as follows:
 - The label is the workspace index, rather than a dot.
 - Click a number to switch workspace; scrolling is disabled.
 
+### Gemini
+
+- Click the Gemini icon to open Gemini in Chromium app mode using the existing
+  Chromium profile, so the current sign-in and browser process are reused.
+- To receive Gemini web notifications in SwayNC, allow notifications for
+  `gemini.google.com` in Chromium's site settings. Chromium sends desktop
+  notifications to SwayNC through the standard notification service.
+
 ### Weather
 
 - The left-side weather indicator shows current conditions and temperature.
