@@ -145,7 +145,7 @@ def choose_wallpaper():
             "-p",
             "Wallpaper",
             "-format",
-            "{s}",
+            "s",
             "-theme-str",
             ROFI_GRID_THEME,
         ],
