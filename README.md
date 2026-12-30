@@ -13,8 +13,9 @@ decoding and disables usage-metrics uploads and crash reporting. Verify video
 decoding at `chrome://gpu` after restarting Chromium.
 Sway's `Mod+n` shortcut toggles a floating Quick Notes scratchpad saved at
 `~/.local/share/quick-notes.md`.
-Sway's `Mod+Shift+w` opens a Rofi picker with thumbnails for supported image
-files in `~/Downloads`; the chosen wallpaper is also used by Hyprlock.
+Sway's `Mod+Shift+w` opens a compact 4x4, gold-accented Rofi grid with
+thumbnails for supported image files in `~/Downloads`; previews are cached
+for later opens, and the chosen wallpaper is also used by Hyprlock.
 
 - `packages.txt`: official Arch repository packages.
 - `aur-packages.txt`: AUR packages.

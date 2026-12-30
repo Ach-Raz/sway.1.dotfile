@@ -22,6 +22,55 @@ IMAGE_SUFFIXES = {
     ".tiff",
     ".webp",
 }
+ROFI_GRID_THEME = """
+window {
+    width: 720px;
+    border: 1px solid;
+    border-color: #c5a059;
+    border-radius: 12px;
+    background-color: #101010;
+}
+mainbox {
+    spacing: 10px;
+    padding: 14px;
+}
+inputbar {
+    border: 1px solid;
+    border-color: #8c6b31;
+    border-radius: 8px;
+    background-color: #15130f;
+}
+listview {
+    columns: 4;
+    lines: 4;
+    spacing: 8px;
+}
+element {
+    orientation: vertical;
+    children: ["element-icon", "element-text"];
+    spacing: 6px;
+    padding: 8px;
+    border-radius: 8px;
+}
+element normal.normal {
+    background-color: transparent;
+    text-color: #f4efe6;
+}
+element-icon {
+    size: 88px;
+    horizontal-align: 0.5;
+}
+element-text {
+    width: 10em;
+    horizontal-align: 0.5;
+    text-color: #f4efe6;
+}
+element selected.normal {
+    border: 1px solid;
+    border-color: #c5a059;
+    background-color: #211b11;
+}
+"""
 
 
 def choose_wallpaper():
@@ -53,7 +102,7 @@ def choose_wallpaper():
             "-format",
             "{s}",
             "-theme-str",
-            "element-icon { size: 6em; }",
+            ROFI_GRID_THEME,
         ],
         input="".join(entries),
         capture_output=True,
