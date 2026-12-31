@@ -50,7 +50,9 @@ on-demand printing), and `NetworkManager-wait-online.service`; configures
 RAM and removes stale `/var/log/journal`; pins `LIBVA_DRIVER_NAME=iHD` in
 `/etc/environment`; switches `/` in `/etc/fstab` from `relatime` to `noatime`;
 installs an optimized `pacman.conf` (`Color`, `VerbosePkgLists`,
-`ParallelDownloads = 8`, and `NoExtract` rules excluding strictly unused Intel
-firmware) while replacing the `linux-firmware` metapackage with only
-`linux-firmware-intel` and removing unused `sof-firmware`; enables
-`paccache.timer` and trims the pacman cache; and removes orphaned packages.
+`ParallelDownloads = 8`, and zero-risk `NoExtract` rules excluding strictly
+unrelated Intel hardware families while keeping all `i915`, `iwlwifi`, and
+`intel/ibt` firmware untouched) while replacing the `linux-firmware`
+metapackage with `linux-firmware-intel`, `linux-firmware-realtek`, and
+`linux-firmware-other` (keeping `sof-firmware`); enables `paccache.timer` and
+trims the pacman cache; and removes orphaned packages.
