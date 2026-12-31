@@ -107,7 +107,21 @@ if command -v paccache >/dev/null 2>&1; then
   paccache -ruk0
 fi
 
-echo "==> 8. Checking for orphaned packages..."
+echo "==> 8. Enabling unprivileged Intel GPU/CPU power reporting (RAPL + intel_gpu_top)..."
+install -Dm644 "$SCRIPT_DIR/etc/udev/rules.d/99-intel-rapl.rules" \
+  /etc/udev/rules.d/99-intel-rapl.rules
+install -Dm644 "$SCRIPT_DIR/etc/tmpfiles.d/intel-rapl.conf" \
+  /etc/tmpfiles.d/intel-rapl.conf
+install -Dm644 "$SCRIPT_DIR/etc/pacman.d/hooks/intel-gpu-top-cap.hook" \
+  /etc/pacman.d/hooks/intel-gpu-top-cap.hook
+udevadm control --reload-rules
+udevadm trigger --subsystem-match=powercap
+systemd-tmpfiles --create /etc/tmpfiles.d/intel-rapl.conf
+if [[ -x /usr/bin/intel_gpu_top ]]; then
+  setcap cap_perfmon=ep /usr/bin/intel_gpu_top
+fi
+
+echo "==> 9. Checking for orphaned packages..."
 mapfile -t ORPHANS < <(pacman -Qdtq 2>/dev/null || true)
 if (( ${#ORPHANS[@]} > 0 )); then
   echo "    Orphans found: ${ORPHANS[*]}"
@@ -119,4 +133,6 @@ fi
 echo "==> Done! Current status:"
 zramctl || true
 sysctl vm.swappiness vm.watermark_boost_factor vm.watermark_scale_factor vm.page-cluster
+ls -l /sys/class/powercap/intel-rapl:0/energy_uj /sys/class/powercap/intel-rapl:0:1/energy_uj 2>/dev/null || true
+free -h
 df -h /

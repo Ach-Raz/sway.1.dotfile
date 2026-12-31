@@ -54,5 +54,8 @@ installs an optimized `pacman.conf` (`Color`, `VerbosePkgLists`,
 unrelated Intel hardware families while keeping all `i915`, `iwlwifi`, and
 `intel/ibt` firmware untouched) while replacing the `linux-firmware`
 metapackage with `linux-firmware-intel`, `linux-firmware-realtek`, and
-`linux-firmware-other` (keeping `sof-firmware`); enables `paccache.timer` and
-trims the pacman cache; and removes orphaned packages.
+`linux-firmware-other` (keeping `sof-firmware`); grants `wheel` read access to
+Intel RAPL `energy_uj` counters and `CAP_PERFMON` to `intel_gpu_top` (with a
+pacman hook to persist across upgrades) for unprivileged GPU/CPU power
+reporting; enables `paccache.timer` and trims the pacman cache; and removes
+orphaned packages.
