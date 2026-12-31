@@ -74,7 +74,33 @@ else
   echo "    /etc/fstab root entry already does not use relatime."
 fi
 
-echo "==> 6. Enabling paccache.timer and cleaning pacman cache..."
+echo "==> 6. Installing optimized pacman.conf and pruning strictly unused firmware..."
+cp -n /etc/pacman.conf /etc/pacman.conf.bak
+if pacman-conf --config "$SCRIPT_DIR/etc/pacman.conf" >/dev/null; then
+  install -Dm644 "$SCRIPT_DIR/etc/pacman.conf" /etc/pacman.conf
+  echo "    Installed /etc/pacman.conf (backup at /etc/pacman.conf.bak)."
+else
+  echo "    WARNING: pacman.conf validation failed; leaving /etc/pacman.conf unchanged." >&2
+fi
+
+if pacman -Q linux-firmware-intel >/dev/null 2>&1; then
+  pacman -D --asexplicit linux-firmware-intel >/dev/null
+fi
+if pacman -Q linux-firmware >/dev/null 2>&1; then
+  echo "    Removing linux-firmware metapackage and unused vendor firmware subpackages..."
+  pacman -Rs linux-firmware
+fi
+if pacman -Q sof-firmware >/dev/null 2>&1; then
+  echo "    Removing unused sof-firmware (audio uses snd_hda_intel + ALC3204)..."
+  pacman -Rns sof-firmware
+fi
+if pacman -Q linux-firmware-intel >/dev/null 2>&1; then
+  echo "    Reinstalling linux-firmware-intel to apply pacman NoExtract rules..."
+  pacman -S --noconfirm linux-firmware-intel || \
+    echo "    Note: could not reinstall linux-firmware-intel now; NoExtract will apply on next upgrade."
+fi
+
+echo "==> 7. Enabling paccache.timer and cleaning pacman cache..."
 if systemctl list-unit-files paccache.timer >/dev/null 2>&1; then
   systemctl enable --now paccache.timer
 fi
@@ -83,7 +109,7 @@ if command -v paccache >/dev/null 2>&1; then
   paccache -ruk0
 fi
 
-echo "==> 7. Checking for orphaned packages..."
+echo "==> 8. Checking for orphaned packages..."
 mapfile -t ORPHANS < <(pacman -Qdtq 2>/dev/null || true)
 if (( ${#ORPHANS[@]} > 0 )); then
   echo "    Orphans found: ${ORPHANS[*]}"
